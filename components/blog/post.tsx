@@ -6,7 +6,8 @@ import Zoom from "react-medium-image-zoom";
 import type { Element, ElementContent } from "hast";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { formatISODate, type Post } from "@/lib/blog";
+import { formatISODate, getAdjacentPosts, summarizePost, type Post } from "@/lib/blog";
+import { cn } from "@/lib/utils";
 import "@/components/blog/image-zoom.css";
 import "@/components/blog/post.css";
 
@@ -82,21 +83,36 @@ const components = {
     bookmark: ({ node, ...props }: BookmarkProps & { node?: Element }) => <Bookmark {...props} />,
 } as Partial<Components>;
 
-export function BlogPost({ post }: { post: Post }) {
+function AdjacentPost({ label, post, className }: { label: string; post: Post; className?: string }) {
+    const { slug, title, image } = summarizePost(post);
     return (
-        <main className="flex-1">
+        <Link href={`/post/${slug}`} className={cn("group flex items-center gap-4 rounded-2xl border bg-card p-3 transition-colors hover:border-primary/40", className)}>
+            <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-40">
+                <Image src={image} alt="" fill sizes="160px" className="object-cover" />
+            </div>
+            <div>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="font-display font-bold tracking-tight transition-colors group-hover:text-primary sm:text-lg">{title}</p>
+            </div>
+        </Link>
+    );
+}
+
+export function BlogPost({ post }: { post: Post }) {
+    const { older, newer } = getAdjacentPosts(post.slug);
+
+    return (
+        <main className="flex-1 pb-20">
             <article className="gh-article">
-                <header>
-                    <Link href="/blog" className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-                        <ArrowLeft className="h-4 w-4" />
+                <header className="mx-auto max-w-5xl px-4 pt-10 md:px-6 md:pt-14">
+                    <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+                        <ArrowLeft className="size-4" aria-hidden />
                         Dev Blog
                     </Link>
-                    <h1 className="article-title">{post.title}</h1>
-                    <p className="text-sm text-muted-foreground">
-                        {post.author && <><span className="font-medium text-foreground">{post.author}</span><span className="mx-2 opacity-50">·</span></>}
+                    <h1 className="article-title mt-5">{post.title}</h1>
+                    <p className="mt-4 text-muted-foreground">
                         <time dateTime={post.publishedAt}>{formatISODate(post.publishedAt)}</time>
-                        <span className="mx-2 opacity-50">·</span>
-                        {post.readingTime} min read
+                        {post.author && <> by {post.author}</>}
                     </p>
                     {post.image && (
                         <Image
@@ -104,6 +120,7 @@ export function BlogPost({ post }: { post: Post }) {
                             alt={post.imageAlt ?? ""}
                             width={1920}
                             height={1080}
+                            sizes="(min-width: 1024px) 976px, 100vw"
                             priority
                             className="article-image"
                         />
@@ -115,6 +132,10 @@ export function BlogPost({ post }: { post: Post }) {
                     </ReactMarkdown>
                 </section>
             </article>
+            <nav aria-label="More updates" className="mx-auto grid max-w-5xl gap-4 px-4 md:grid-cols-2 md:px-6">
+                {older && <AdjacentPost label="Previous update" post={older} />}
+                {newer && <AdjacentPost label="Next update" post={newer} className="md:col-start-2 md:flex-row-reverse md:text-right" />}
+            </nav>
         </main>
     );
 }

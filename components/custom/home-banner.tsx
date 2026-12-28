@@ -26,6 +26,7 @@ export function HomeBanner() {
                     src={BANNER_IMAGE}
                     alt="Banner background"
                     fill={true}
+                    sizes="100vw"
                     className="-z-20 object-cover object-top"
                     priority
                 />

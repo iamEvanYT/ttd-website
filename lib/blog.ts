@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
+import { BANNER_IMAGE } from "@/configuration";
 
 const POSTS_DIR = path.join(process.cwd(), "content/posts");
 const WORDS_PER_MINUTE = 275;
@@ -63,6 +64,39 @@ function readPost(slug: string): Post {
   };
 }
 
+/** What a list of posts needs. It has no Node.js dependencies, so it can be passed to client components. */
+export type PostSummary = {
+  slug: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  isoDate: string;
+  date: string;
+  month: string;
+  description?: string;
+  tag?: string;
+  readingTime: number;
+};
+
+export function summarizePost(post: Post): PostSummary {
+  return {
+    slug: post.slug,
+    title: post.title,
+    image: post.image ?? BANNER_IMAGE,
+    imageAlt: post.imageAlt ?? "",
+    isoDate: post.publishedAt,
+    date: formatISODate(post.publishedAt),
+    month: new Date(post.publishedAt).toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }),
+    description: post.description,
+    tag: post.tags[0],
+    readingTime: post.readingTime,
+  };
+}
+
 /** All posts, newest first. */
 export const getPosts = cache((): Post[] => {
   return fs
@@ -78,3 +112,10 @@ export const getPosts = cache((): Post[] => {
 export const getSinglePost = cache((slug: string): Post | undefined => {
   return getPosts().find((post) => post.slug === slug);
 });
+
+/** The posts published right before and after a post. */
+export function getAdjacentPosts(slug: string): { older?: Post; newer?: Post } {
+  const posts = getPosts();
+  const index = posts.findIndex((post) => post.slug === slug);
+  return { older: posts[index + 1], newer: posts[index - 1] };
+}

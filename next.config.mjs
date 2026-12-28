@@ -4,8 +4,11 @@ const nextConfig = {
   // Redirects and headers live in `public/_redirects` and `public/_headers`.
   output: "export",
   images: {
-    // There is no server to optimize images on
-    unoptimized: true,
+    // Images are resized after the build, by scripts/resize-images.mjs
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    imageSizes: [320],
+    deviceSizes: [640, 960, 1440, 1920],
   },
 };
 

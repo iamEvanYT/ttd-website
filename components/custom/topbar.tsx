@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ToiletIcon } from '@/components/custom/icons';
@@ -39,6 +39,7 @@ const navItems = {
 
 function isActivePath(pathname: string, path: string) {
   if (path === '/') return pathname === '/';
+  if (path === '/blog' && pathname.startsWith('/post/')) return true;
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 
@@ -46,6 +47,7 @@ export function Topbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -55,6 +57,17 @@ export function Topbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMenuOpen]);
 
   return (
     <div
@@ -104,9 +117,11 @@ export function Topbar() {
           </Link>
           <ThemeToggle />
           <button
+            ref={menuButton}
             onClick={toggleMenu}
             className="md:hidden grid place-items-center size-9 rounded-full border border-border bg-card"
             aria-label="Open menu"
+            aria-expanded={isMenuOpen}
           >
             <HamburgerMenuIcon className="h-4 w-4" />
           </button>

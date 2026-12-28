@@ -22,9 +22,7 @@
     -webkit-font-smoothing: antialiased;
     word-break: break-word;
 
-    max-width: calc(720px + 2 * 32.5px);
-    margin: 0 auto;
-    padding: 48px 20px 96px;
+    padding-bottom: 64px;
 }
 
 .dark .gh-article img {
@@ -40,18 +38,23 @@
     font-weight: 800;
     letter-spacing: -.025em;
     line-height: 1;
-    margin-bottom: 20px;
 }
 
 .gh-article .article-image {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 40px;
+    margin-top: 32px;
     border-radius: 24px;
 }
 
 /* Content */
+
+.gh-content {
+    max-width: calc(720px + 2 * 16px);
+    margin: 0 auto;
+    padding: 8px 16px 0;
+}
 
 .gh-content > * {
     margin-top: 32px;

@@ -41,4 +41,6 @@ function RawThemeToggle() {
 
 export const ThemeToggle = dynamic(async () => RawThemeToggle, {
   ssr: false,
+  // Reserves the button's space, so the topbar doesn't shift when it loads
+  loading: () => <div className="size-9" />,
 })

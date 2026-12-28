@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:production": "BASE_URL=https://toilettowerdefense.com next build",
+    "build": "next build && node scripts/resize-images.mjs",
+    "build:production": "BASE_URL=https://toilettowerdefense.com bun run build",
     "preview": "wrangler dev",
     "deploy": "bun run build:production && wrangler deploy",
     "lint": "eslint .",

@@ -72,7 +72,7 @@ bun run deploy                   # build with the production URL and deploy
 
 To deploy on push with Workers Builds, set the build command to `bun run build:production` and the deploy command to `bunx wrangler deploy`.
 
-Redirects go in `public/_redirects` and headers in `public/_headers`. Images are served as they are, so compress them before adding them.
+Redirects go in `public/_redirects` and headers in `public/_headers`. There is no server to optimize images, so `scripts/resize-images.mjs` runs after `next build` and generates the sizes that `next/image` asks for. Images inside posts are served as they are, so compress them before adding them.
 
 Tailwind CSS and tailwind-merge stay on v3 and v2 respectively to preserve the existing styles. The `postcss-selector-parser` override keeps Tailwind's selector parsing on the patched v7 release line.
 

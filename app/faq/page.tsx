@@ -32,6 +32,10 @@ const faqData: QuestionListItem[] = [
   **You need to do this _as soon as possible_, as the hacker can change your password and lock you out of your own account.**
           `,
     },
+    {
+        question: "My question isn't here. Where can I ask?",
+        answer: "[Join our Discord](/discord) and ask there.",
+    },
 ]
 
 export default function FAQPage() {
