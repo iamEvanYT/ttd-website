@@ -13,7 +13,10 @@ import {
 } from "@/components/utility/analytics";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: {
+    default: `Home - ${OPENGRAPH_SITE_NAME}`,
+    template: `%s - ${OPENGRAPH_SITE_NAME}`,
+  },
   description: "Website for Toilet Tower Defense!",
   openGraph: {
     siteName: OPENGRAPH_SITE_NAME,
