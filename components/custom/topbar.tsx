@@ -8,16 +8,19 @@ import { HamburgerMenuIcon, Cross1Icon } from '@radix-ui/react-icons';
 import { ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { cn } from '@/lib/utils';
+import { DATABASE_ENABLED, STATUS_ENABLED } from '@/configuration';
 
 const navItems = {
   '/': {
     name: 'Home',
     newTab: false,
   },
-  '/database': {
-    name: 'Database',
-    newTab: false,
-  },
+  ...(DATABASE_ENABLED && {
+    '/database': {
+      name: 'Database',
+      newTab: false,
+    },
+  }),
   '/blog': {
     name: 'Blog',
     newTab: false,
@@ -26,10 +29,12 @@ const navItems = {
     name: "FAQ",
     newTab: false,
   },
-  '/status': {
-    name: "Status",
-    newTab: false,
-  }
+  ...(STATUS_ENABLED && {
+    '/status': {
+      name: "Status",
+      newTab: false,
+    },
+  }),
 };
 
 function isActivePath(pathname: string, path: string) {

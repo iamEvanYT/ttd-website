@@ -1,6 +1,6 @@
 "use client"
 
-import { BANNER_IMAGE } from "@/configuration"
+import { BANNER_IMAGE, DATABASE_ENABLED } from "@/configuration"
 import Link from "next/link"
 import * as motion from "framer-motion/client"
 import Image from "next/image"
@@ -68,13 +68,15 @@ export function HomeBanner() {
                                 <Play className="h-4 w-4 fill-current" />
                                 Play Now on Roblox
                             </Link>
-                            <Link
-                                href="/database"
-                                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
-                            >
-                                Explore the Database
-                                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                            </Link>
+                            {DATABASE_ENABLED && (
+                                <Link
+                                    href="/database"
+                                    className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                                >
+                                    Explore the Database
+                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                                </Link>
+                            )}
                         </motion.div>
                     </div>
                 </div>

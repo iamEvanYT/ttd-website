@@ -45,6 +45,12 @@ Put post images in `public/blog/images/`. Posts keep the old Ghost theme's layou
   </bookmark>
   ```
 
+## Disabled pages
+
+The database and status pages are disabled, but their code is kept. Their routes live in `app/_disabled/`, which Next.js doesn't route, and their links and sitemap entries are hidden by `DATABASE_ENABLED` and `STATUS_ENABLED` in `configuration.ts`.
+
+To bring one back, move its folder back into `app/` and set its flag to `true`.
+
 ## Checks
 
 ```bash
