@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "build:production": "BASE_URL=https://toilettowerdefense.com next build",
+    "preview": "wrangler dev",
+    "deploy": "bun run build:production && wrangler deploy",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"
   },
@@ -48,7 +50,8 @@
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^3.4.19",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "postcss-selector-parser": "^7.1.7"

@@ -1,6 +1,6 @@
 // Basic
 export const OPENGRAPH_SITE_NAME = "Toilet Tower Defense"
-export const BANNER_IMAGE = "/images/banner.png";
+export const BANNER_IMAGE = "/images/banner.webp";
 
 // Features
 // The routes of disabled features live in `app/_disabled` (see README.md to bring them back)

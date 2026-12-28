@@ -1,61 +1,11 @@
-const oldPostSlugs = [
-  "drill-event-update",
-  "rewards-update",
-  "pencil-event-update",
-  "gadget-crate-update",
-  "clans-update",
-  "episode-77-update-part-1",
-  "food-crate-update",
-  "abysmal-mode-update",
-  "episode-76-part-2-update",
-  "episode-76-part-1-update",
-  "episode-75-update",
-  "rewind-event-part-2",
-  "roblox-classic-update",
-];
-
-const extraRedirects = {
-  // '/game': "https://www.roblox.com/games/13775256536/",
-  // '/discord': "https://discord.com/invite/SrnQt2yDeZ",
-};
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Exports the whole site to `out/`, which is served by Cloudflare Workers (see wrangler.jsonc).
+  // Redirects and headers live in `public/_redirects` and `public/_headers`.
+  output: "export",
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api.toilettowerdefense.com",
-        port: "",
-        pathname: "/image/*",
-      },
-    ],
-  },
-  output: "standalone",
-  // Blog posts are read from disk at runtime by ISR routes (e.g. sitemap)
-  outputFileTracingIncludes: {
-    "/*": ["./content/posts/**/*"],
-  },
-  async redirects() {
-    const redirects = [];
-
-    oldPostSlugs.forEach((slug) => {
-      redirects.push({
-        source: `/${slug}`,
-        destination: `/post/${slug}`,
-        permanent: true,
-      });
-    });
-
-    Object.entries(extraRedirects).forEach(([source, destination]) =>
-      redirects.push({
-        source,
-        destination,
-        permanent: true,
-      })
-    );
-
-    return redirects;
+    // There is no server to optimize images on
+    unoptimized: true,
   },
 };
 

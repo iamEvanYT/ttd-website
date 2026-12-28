@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ttd-website",
+  "compatibility_date": "2026-12-28",
+  // Assets only: without a Worker script (`main`), every request is a free static asset request
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

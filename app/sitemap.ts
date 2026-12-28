@@ -3,7 +3,7 @@ import { getCrateDatas, getTroopDatas } from '@/lib/ttd-api/api';
 import { DATABASE_ENABLED, STATUS_ENABLED } from '@/configuration';
 import type { MetadataRoute } from 'next'
 
-export const revalidate = 60;
+export const dynamic = 'force-static';
 
 const baseUrl = process.env.BASE_URL || "http://localhost:3000";
 

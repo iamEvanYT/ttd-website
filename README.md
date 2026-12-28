@@ -14,7 +14,7 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Set `BASE_URL` to the site's public URL and `TTD_API_KEY` to enable authenticated game API endpoints. Database generation contacts the game API during builds.
+`BASE_URL` is the site's public URL, used in the sitemap and OpenGraph tags. `TTD_API_KEY` is only used by the disabled database.
 
 ## Blog posts
 
@@ -49,7 +49,7 @@ Put post images in `public/blog/images/`. Posts keep the old Ghost theme's layou
 
 The database and status pages are disabled, but their code is kept. Their routes live in `app/_disabled/`, which Next.js doesn't route, and their links and sitemap entries are hidden by `DATABASE_ENABLED` and `STATUS_ENABLED` in `configuration.ts`.
 
-To bring one back, move its folder back into `app/` and set its flag to `true`.
+To bring one back, move its folder back into `app/` and set its flag to `true`. The status page needs nothing else. The database also needs a server: it uses server actions and revalidation, which a static export doesn't support, so either rework it to fetch from the browser or go back to a server deployment (the Docker setup is in the git history).
 
 ## Checks
 
@@ -60,7 +60,19 @@ bun run build
 bun audit
 ```
 
-Docker uses Next.js standalone output and the same pinned Bun version. Pass the environment variables above as build arguments and configure them again at runtime.
+## Deployment
+
+`bun run build` exports the site to `out/`, and Cloudflare Workers serves it as static assets, configured in `wrangler.jsonc`. There is no Worker script, so requests are free and unlimited.
+
+```bash
+bun run build && bun run preview # serve the export locally, with redirects and headers
+bunx wrangler login              # once
+bun run deploy                   # build with the production URL and deploy
+```
+
+To deploy on push with Workers Builds, set the build command to `bun run build:production` and the deploy command to `bunx wrangler deploy`.
+
+Redirects go in `public/_redirects` and headers in `public/_headers`. Images are served as they are, so compress them before adding them.
 
 Tailwind CSS and tailwind-merge stay on v3 and v2 respectively to preserve the existing styles. The `postcss-selector-parser` override keeps Tailwind's selector parsing on the patched v7 release line.
 
