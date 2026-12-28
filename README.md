@@ -4,7 +4,7 @@ This is Toilet Tower Defense's Official Website built with Next.js!
 
 ## Local development
 
-Use Bun 1.4.4 and Node.js 22 or newer with current security patches. Install dependencies using the committed text lockfile:
+Use Bun 1.5.0 and Node.js 22 or newer with current security patches. Install dependencies using the committed text lockfile:
 
 ```bash
 bun install --frozen-lockfile
